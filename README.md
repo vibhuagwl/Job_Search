@@ -6,7 +6,7 @@ AI-assisted **live** job search for **Staff/Senior Backend Engineer | Java | Spr
 
 This project is set up for **Render Free** (`plan: free` in `render.yaml`).
 
-1. Open: https://dashboard.render.com/blueprint/new?repo=https%3A%2F%2Fgithub.com%2Fvibhuagwl%2FJob_Search  
+1. Open: [https://dashboard.render.com/blueprint/new?repo=https%3A%2F%2Fgithub.com%2Fvibhuagwl%2FJob_Search  ](https://dashboard.render.com/web/srv-d9ulmj2jobas73b4t7a0)
 2. Sign in with GitHub  
 3. Keep instance type **Free** (do not choose Starter/Standard/Pro)  
 4. Click **Apply**  
