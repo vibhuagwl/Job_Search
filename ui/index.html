@@ -3,41 +3,49 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Live Job Search — Staff / Senior Java Backend</title>
+    <title>Job Search — Staff / Senior Backend</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Sora:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="/ui/styles.css" />
   </head>
   <body>
-    <div class="bg" aria-hidden="true"></div>
-    <div class="shell">
-      <header class="top">
-        <div class="brand-block">
-          <p class="brand">Live Job Search</p>
-          <h1>Staff/Senior Backend Engineer</h1>
-          <p class="sub" id="statusLine">
-            Search Naukri, LinkedIn, Instahyre, Cutshort, Hirist, Indeed, Foundit &amp; Wellfound in real time.
-          </p>
+    <div class="atmosphere" aria-hidden="true"></div>
+
+    <div class="app">
+      <header class="nav">
+        <div class="nav-brand">
+          <span class="logo-mark" aria-hidden="true"></span>
+          <div>
+            <p class="product">Job Search</p>
+            <p class="product-sub">Live openings · India boards</p>
+          </div>
         </div>
-        <div class="stats" id="stats">
-          <div class="stat"><b>—</b><span>Results</span></div>
-          <div class="stat"><b>—</b><span>Apply now</span></div>
-          <div class="stat"><b>—</b><span>Avg fit</span></div>
+        <div class="nav-status">
+          <span class="status-dot" id="statusDot" data-state="idle"></span>
+          <span id="statusLine">Connecting…</span>
         </div>
       </header>
 
-      <section class="search-panel" aria-label="Live search">
-        <div class="controls">
-          <label class="field grow">
-            <span>Query (optional)</span>
+      <section class="hero">
+        <p class="eyebrow">Target profile</p>
+        <h1>Staff / Senior Backend Engineer</h1>
+        <p class="lede">
+          Java · Spring Boot · Kafka · Distributed Systems · AWS · FinTech / Payments
+        </p>
+      </section>
+
+      <section class="search-shell" aria-label="Live search">
+        <div class="search-grid">
+          <label class="field query">
+            <span>Keywords</span>
             <input
               id="q"
               type="search"
-              placeholder="Leave blank to use family keywords — e.g. Java Kafka Microservices"
+              placeholder="Optional — e.g. Java Kafka Microservices"
               autocomplete="off"
             />
           </label>
@@ -46,7 +54,7 @@
             <input id="location" type="text" value="Bengaluru" placeholder="Bengaluru" />
           </label>
           <label class="field">
-            <span>Family</span>
+            <span>Role family</span>
             <select id="family">
               <option value="staff">Staff / Principal</option>
               <option value="senior">Senior / SDE III</option>
@@ -56,72 +64,87 @@
             </select>
           </label>
           <label class="field">
-            <span>Boards</span>
+            <span>Board set</span>
             <select id="tier">
-              <option value="priority">Priority (top 5 ★★★★+)</option>
-              <option value="default">All 8 India boards</option>
+              <option value="priority">Priority (top 5)</option>
+              <option value="default">All 8 boards</option>
             </select>
           </label>
         </div>
 
-        <div class="platform-row" id="platforms"></div>
+        <div class="platform-row" id="platforms" aria-label="Boards"></div>
 
-        <div class="actions-bar">
-          <button type="button" class="btn primary" id="searchBtn">Search live</button>
-          <button type="button" class="ghost" id="clearBtn">Clear</button>
-          <p class="hint" id="hint">Live results — not a static list.</p>
+        <div class="search-actions">
+          <button type="button" class="btn-primary" id="searchBtn">Search live</button>
+          <button type="button" class="btn-ghost" id="clearBtn">Clear</button>
+          <p class="hint" id="hint">Results refresh from Naukri, LinkedIn, Instahyre, and more.</p>
         </div>
       </section>
 
-      <section class="filters-inline" aria-label="Result filters">
-        <label class="field">
-          <span>Filter results</span>
-          <input id="filter" type="search" placeholder="Filter loaded results…" />
-        </label>
-        <label class="field">
-          <span>Min fit</span>
-          <select id="minFit">
-            <option value="0" selected>Any</option>
-            <option value="70">70+</option>
-            <option value="80">80+</option>
-            <option value="85">85+</option>
-            <option value="90">90+</option>
-          </select>
-        </label>
-        <label class="field">
-          <span>Priority</span>
-          <select id="priority">
-            <option value="all">All</option>
-            <option value="Apply now">Apply now</option>
-            <option value="Strong match">Strong match</option>
-            <option value="Worth exploring">Worth exploring</option>
-          </select>
-        </label>
-      </section>
+      <div class="workspace">
+        <aside class="rail" aria-label="Refine results">
+          <h2>Refine</h2>
+          <label class="field">
+            <span>Filter list</span>
+            <input id="filter" type="search" placeholder="Company, stack…" />
+          </label>
+          <label class="field">
+            <span>Minimum fit</span>
+            <select id="minFit">
+              <option value="0" selected>Any</option>
+              <option value="70">70+</option>
+              <option value="80">80+</option>
+              <option value="85">85+</option>
+              <option value="90">90+</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Priority</span>
+            <select id="priority">
+              <option value="all">All</option>
+              <option value="Apply now">Apply now</option>
+              <option value="Strong match">Strong match</option>
+              <option value="Worth exploring">Worth exploring</option>
+            </select>
+          </label>
 
-      <div class="meta-row">
-        <p id="count" class="count">No live search yet</p>
-        <p id="queryMeta" class="count"></p>
+          <div class="stats" id="stats">
+            <div class="stat"><b>—</b><span>Shown</span></div>
+            <div class="stat"><b>—</b><span>Apply now</span></div>
+            <div class="stat"><b>—</b><span>Avg fit</span></div>
+          </div>
+        </aside>
+
+        <main class="results">
+          <div class="results-head">
+            <div>
+              <h2>Openings</h2>
+              <p class="meta" id="count">No live search yet</p>
+            </div>
+            <p class="meta queries" id="queryMeta"></p>
+          </div>
+
+          <div class="loading" id="loading" hidden>
+            <div class="spinner" aria-hidden="true"></div>
+            <div>
+              <p class="loading-title">Searching live boards</p>
+              <p class="loading-sub">Typically 15–40 seconds</p>
+            </div>
+          </div>
+
+          <ul class="job-list" id="jobs"></ul>
+          <div class="empty" id="empty">
+            <p class="empty-title">Ready when you are</p>
+            <p>Run a live search to pull current Staff / Senior Java roles from your ranked boards.</p>
+          </div>
+        </main>
       </div>
 
-      <main>
-        <div class="loading" id="loading" hidden>
-          <div class="pulse"></div>
-          <p>Searching live boards… this can take 10–30s</p>
-        </div>
-        <ul class="job-list" id="jobs"></ul>
-        <p class="empty" id="empty">
-          Hit <strong>Search live</strong> to pull current openings from your ranked boards.
-        </p>
-      </main>
-
       <footer class="foot">
-        <p>
-          Server: <code>python3 scripts/live_job_server.py</code> · API
-          <code>/api/search</code> · Sources: DuckDuckGo site search + Indeed India RSS
-        </p>
+        <p>Live multi-board search · Free Render deploy supported · Not affiliated with listed employers</p>
       </footer>
     </div>
+
     <script src="/ui/app.js" type="module"></script>
   </body>
 </html>

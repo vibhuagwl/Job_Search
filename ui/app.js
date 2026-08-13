@@ -10,6 +10,7 @@ const state = {
 
 const els = {
   statusLine: document.getElementById("statusLine"),
+  statusDot: document.getElementById("statusDot"),
   stats: document.getElementById("stats"),
   q: document.getElementById("q"),
   location: document.getElementById("location"),
@@ -39,6 +40,11 @@ function escapeHtml(value) {
 
 function escapeAttr(value) {
   return escapeHtml(value).replace(/'/g, "&#39;");
+}
+
+function setStatus(stateName, text) {
+  if (els.statusDot) els.statusDot.dataset.state = stateName;
+  if (text) els.statusLine.textContent = text;
 }
 
 function pillClass(priority) {
@@ -79,14 +85,16 @@ function renderJobs(rows) {
 
   if (!hasSearch) {
     els.empty.hidden = false;
-    els.empty.innerHTML =
-      'Hit <strong>Search live</strong> to pull current openings from your ranked boards.';
+    els.empty.innerHTML = `
+      <p class="empty-title">Ready when you are</p>
+      <p>Run a live search to pull current Staff / Senior Java roles from your ranked boards.</p>
+    `;
   } else if (rows.length === 0 && !state.searching) {
     els.empty.hidden = false;
     const hidden = state.jobs.length;
     els.empty.innerHTML = hidden
-      ? `Found <strong>${hidden}</strong> live jobs, but none pass the current filters. Lower <strong>Min fit</strong> to 0 or 70 and set Priority to All.`
-      : "No live jobs found for this query. Try another family, city, or All 8 boards.";
+      ? `<p class="empty-title">Filtered out</p><p>Found <strong>${hidden}</strong> jobs, but none match Refine. Lower Min fit or set Priority to All.</p>`
+      : `<p class="empty-title">No matches</p><p>Try another family, city, or All 8 boards.</p>`;
   }
 
   els.count.textContent = state.searching
@@ -99,7 +107,7 @@ function renderJobs(rows) {
     <li class="job" style="animation-delay: ${Math.min(i, 12) * 0.03}s">
       <div class="fit">${job.fit ?? "—"}%<small>fit</small></div>
       <div>
-        <h2>${escapeHtml(job.title)}</h2>
+        <h3>${escapeHtml(job.title)}</h3>
         <p class="company">${escapeHtml(job.company)} · ${escapeHtml(job.location || "—")}</p>
         <p class="why">${escapeHtml(job.why || "")}</p>
         <div class="tags">
@@ -112,13 +120,13 @@ function renderJobs(rows) {
       </div>
       <div class="side">
         <span class="pill ${pillClass(job.priority)}">${escapeHtml(job.priority || "")}</span>
-        <span>${escapeHtml(job.family || "")}</span>
-        <span>${escapeHtml(job.platform || "Board")}</span>
-        <span>${escapeHtml(job.posted || "Just found")}</span>
+        <span class="side-meta">${escapeHtml(job.family || "")}</span>
+        <span class="side-meta">${escapeHtml(job.platform || "Board")}</span>
+        <span class="side-meta">${escapeHtml(job.posted || "Just found")}</span>
       </div>
       <div class="actions">
-        <a class="btn" href="${escapeAttr(job.url)}" target="_blank" rel="noopener">Open role</a>
-        <a class="btn secondary" href="${escapeAttr(job.url)}" target="_blank" rel="noopener">Apply</a>
+        <a class="btn-link" href="${escapeAttr(job.url)}" target="_blank" rel="noopener">Open role</a>
+        <a class="btn-link-secondary" href="${escapeAttr(job.url)}" target="_blank" rel="noopener">Apply</a>
       </div>
     </li>`
     )
@@ -138,7 +146,8 @@ function setSearching(on) {
   els.searchBtn.textContent = on ? "Searching…" : "Search live";
   els.hint.textContent = on
     ? "Querying boards now — keep this tab open (10–40s)."
-    : "Live results — not a static list.";
+    : "Results refresh from Naukri, LinkedIn, Instahyre, and more.";
+  setStatus(on ? "searching" : "ready");
 }
 
 function renderPlatformChips() {
@@ -179,7 +188,7 @@ async function runLiveSearch() {
   const location = els.location.value.trim() || "Bengaluru";
   const query = els.q.value.trim();
   if (family === "custom" && !query) {
-    els.statusLine.textContent = "Enter a custom query, or pick a family.";
+    setStatus("error", "Enter a custom query, or pick a family.");
     return;
   }
 
@@ -187,12 +196,12 @@ async function runLiveSearch() {
     syncSelectedToTier();
   }
   if (state.selected.size === 0) {
-    els.statusLine.textContent = "Select at least one board chip, then search.";
+    setStatus("error", "Select at least one board chip, then search.");
     return;
   }
 
   setSearching(true);
-  els.statusLine.textContent = `Live search · ${location} · ${family}`;
+  setStatus("searching", `Live search · ${location} · ${family}`);
   els.empty.hidden = true;
   els.jobs.innerHTML = "";
 
@@ -223,17 +232,16 @@ async function runLiveSearch() {
     state.totalFound = data.count || state.jobs.length;
     state.lastQuery = data.query;
     const errN = (data.errors || []).length;
-    els.statusLine.textContent = `Live · ${state.totalFound} openings · updated ${
-      data.updated_at || "now"
-    }${errN ? ` · ${errN} source warning(s)` : ""}`;
+    let status = `Live · ${state.totalFound} openings · updated ${data.updated_at || "now"}`;
+    if (errN) status += ` · ${errN} source warning(s)`;
     els.queryMeta.textContent = (data.query?.queries || []).slice(0, 2).join(" · ");
 
-    // If filters hide everything, auto-relax min fit once so the user sees results
     if (state.jobs.length > 0 && filteredJobs().length === 0) {
       els.minFit.value = "0";
       els.priority.value = "all";
-      els.statusLine.textContent += " · filters auto-relaxed so results are visible";
+      status += " · filters auto-relaxed";
     }
+    setStatus("ready", status);
     paint();
   } catch (err) {
     state.jobs = [];
@@ -242,9 +250,9 @@ async function runLiveSearch() {
       err && err.name === "AbortError"
         ? "Search timed out after 90s. Try Priority boards only, or one city."
         : err.message || "Live search failed";
-    els.statusLine.textContent = msg;
+    setStatus("error", msg);
     els.empty.hidden = false;
-    els.empty.innerHTML = `Live search failed.<br/>Use <code>http://127.0.0.1:8766/</code> (or the port shown in terminal) — do not open the HTML file directly.<br/>Start server: <code>python3 scripts/live_job_server.py</code>`;
+    els.empty.innerHTML = `<p class="empty-title">Search failed</p><p>Start the server with <code>python3 scripts/live_job_server.py</code> and open the URL it prints. Do not open the HTML file directly.</p>`;
     paint();
   } finally {
     clearTimeout(timer);
@@ -269,8 +277,7 @@ els.clearBtn.addEventListener("click", () => {
   els.q.value = "";
   els.filter.value = "";
   els.queryMeta.textContent = "";
-  els.statusLine.textContent =
-    "Search Naukri, LinkedIn, Instahyre, Cutshort, Hirist, Indeed, Foundit & Wellfound in real time.";
+  setStatus("ready", "Ready — click Search live.");
   paint();
 });
 
@@ -287,16 +294,18 @@ loadPlatforms()
   .then(async () => {
     const health = await fetch("/api/health").then((r) => r.json());
     state.cloud = Boolean(health.cloud);
-    els.statusLine.textContent = health.ok
-      ? state.cloud
-        ? "Cloud API online — click Search live (first request after idle may be slow)."
-        : "API online — click Search live."
-      : "API responded unexpectedly.";
+    if (!health.ok) {
+      setStatus("error", "API responded unexpectedly.");
+    } else if (state.cloud) {
+      setStatus("ready", "Cloud online — Search live (wake may take ~30s after idle).");
+    } else {
+      setStatus("ready", "API online — click Search live.");
+    }
     paint();
   })
   .catch(() => {
-    els.statusLine.textContent = "API offline — start: python3 scripts/live_job_server.py";
+    setStatus("error", "API offline — run python3 scripts/live_job_server.py");
     els.empty.hidden = false;
     els.empty.innerHTML =
-      "Cannot reach the live API. From the Job_Search folder run:<br/><code>python3 scripts/live_job_server.py</code><br/>Then open the URL it prints (usually http://127.0.0.1:8765/).";
+      '<p class="empty-title">API offline</p><p>From the Job_Search folder run <code>python3 scripts/live_job_server.py</code>, then open the printed URL.</p>';
   });
