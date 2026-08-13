@@ -1,28 +1,43 @@
-# Job Search Agent
+# Job Search — Live UI
 
-AI-assisted job search for **Staff/Senior Backend Engineer | Java | Spring Boot | Kafka | Distributed Systems | AWS | FinTech/Payments**.
+AI-assisted **live** job search for **Staff/Senior Backend Engineer | Java | Spring Boot | Kafka | Distributed Systems | AWS | FinTech/Payments**.
 
-## What’s included
+## Deploy (search anytime)
+
+### One-click on Render (free)
+
+1. Push this repo to GitHub (already: `vibhuagwl/Job_Search`)
+2. Open: https://render.com/deploy?repo=https://github.com/vibhuagwl/Job_Search
+3. Click **Apply** → wait for deploy
+4. Open your `https://job-search-XXXX.onrender.com` URL anytime
+
+Free tier sleeps after ~15 min idle; first search after sleep can take ~30–60s to wake.
+
+### Docker (any host)
+
+```bash
+docker build -t job-search .
+docker run -p 8765:8765 -e JOB_SEARCH_CLOUD=1 job-search
+```
+
+## Run locally
+
+```bash
+pip3 install -r requirements.txt
+python3 scripts/live_job_server.py
+```
+
+Open **http://127.0.0.1:8765/** → **Search live**.
+
+## Project layout
 
 | Path | Purpose |
 |------|---------|
-| `.cursor/agents/job-search.md` | Cursor subagent — invoke for searches, ranking, outreach |
-| `.cursor/skills/job-search/` | Skill + profile + keywords the agent loads |
-| `data/applications/tracker.md` | Application pipeline tracker |
-
-## How to use
-
-In Cursor chat, try:
-
-- `Use the job-search agent to find Staff Java roles in Bengaluru this week`
-- `Search FinTech Java Kafka openings and rank by fit`
-- `Tailor my bullets for this JD: <paste>`
-- `Add Visa Staff SWE to the tracker as to_apply`
-
-Or mention job search / LinkedIn / Naukri keywords — the skill should kick in.
-
-## Customize
-
-- Edit `.cursor/skills/job-search/profile.md` for location, salary band, or new proof points
-- Edit `keywords.md` to add/remove search strings
-- Keep `data/applications/tracker.md` updated so searches don’t re-surface applied roles
+| `scripts/live_job_server.py` | Live UI + search API |
+| `scripts/live_search.py` | Multi-board live fetcher |
+| `scripts/search_jobs.py` | Board URL builder |
+| `ui/` | Frontend |
+| `render.yaml` | Render Blueprint deploy |
+| `Dockerfile` | Container deploy |
+| `.cursor/agents/job-search.md` | Cursor subagent |
+| `.cursor/skills/job-search/` | Profile, keywords, platforms |

@@ -1,59 +1,172 @@
-# Job-search keywords
+# Job-search keyword map
 
-## Primary titles
+Based on your **12+ years Java/SDE III profile**, your strongest job-search positioning is around **Senior/Staff Backend Engineering, Distributed Systems, Microservices, Kafka, Cloud and FinTech/Payments**. Your resume specifically highlights Java, Spring Boot, Kafka, AWS/GCP, distributed systems, trading platforms, payments and technical leadership.
 
-- Java Backend Engineer
-- Senior Java Developer
-- Senior Software Engineer – Java
-- SDE III – Java
-- Senior Backend Engineer
-- Staff Software Engineer – Java
-- Staff Backend Engineer
-- Lead Software Engineer – Java
-- Principal Software Engineer – Java
-- Java Microservices Architect
-- Backend Architect
-- Software Architect – Java
+### Primary job-search keywords
 
-## Distributed systems / architecture
+Use these as your highest-priority keywords on LinkedIn, Indeed, Naukri, company career sites, and Google Jobs:
 
-Distributed Systems Engineer · Distributed Systems · High Scale Backend · Scalable Backend Systems · Event Driven Architecture · Microservices Architecture · Cloud Native Architecture · System Design · Low Latency Systems · High Throughput Systems · Asynchronous Processing · Concurrent Programming · Multithreading · Distributed Caching · Distributed Transactions
+**Java Backend Engineer**
+**Senior Java Developer**
+**Senior Software Engineer – Java**
+**SDE III – Java**
+**Senior Backend Engineer**
+**Staff Software Engineer – Java**
+**Staff Backend Engineer**
+**Lead Software Engineer – Java**
+**Principal Software Engineer – Java**
+**Java Microservices Architect**
+**Backend Architect**
+**Software Architect – Java**
 
-## Cloud / AWS combinations
+### Distributed Systems / Architecture keywords
 
-Java AWS · Java Spring Boot AWS · AWS Backend Engineer · AWS Microservices · AWS ECS · AWS SQS · AWS S3 · AWS Aurora · Terraform AWS · Infrastructure as Code · Cloud Backend Engineer
+These are particularly strong for your profile:
 
-## Kafka / event-driven
+* Distributed Systems Engineer
+* Distributed Systems
+* High Scale Backend
+* High Performance Computing
+* Scalable Backend Systems
+* Event Driven Architecture
+* Microservices Architecture
+* Cloud Native Architecture
+* System Design
+* Backend System Design
+* Low Latency Systems
+* High Throughput Systems
+* Resilient Systems
+* Asynchronous Processing
+* Concurrent Programming
+* Multithreading
+* Distributed Caching
+* Distributed Transactions
 
-Java Kafka · Kafka Developer · Kafka Engineer · Kafka Architect · Spring Kafka · Kafka Microservices · Kafka Event Driven Architecture · Kafka Streaming · Kafka DLQ · Kafka Dead Letter Queue · Kafka Replay · Event Driven Microservices · Distributed Messaging
+Your resume already demonstrates concurrency, distributed systems, Kafka, caching and system-design experience.
 
-## FinTech / banking
+### Cloud + AWS keywords
 
-FinTech Java · Banking Java Developer · Investment Banking Java · Payment Systems Engineer · Payments Backend Engineer · Payment Processing · Trading Platform Engineer · Trading Systems Java · Capital Markets Technology · Banking Microservices · Transaction Processing · Payment Gateway · Settlement Systems · Reconciliation Systems
+Use combinations rather than searching only "AWS":
 
-## Leadership / staff-level
+* Java AWS
+* Java Spring Boot AWS
+* AWS Backend Engineer
+* AWS Microservices
+* AWS ECS
+* AWS SQS
+* AWS S3
+* AWS Aurora
+* AWS ALB
+* AWS VPC
+* AWS Cloud Native
+* AWS Solution Architect
+* Terraform AWS
+* Infrastructure as Code
+* Cloud Backend Engineer
 
-Staff Software Engineer · Staff Backend Engineer · Principal Software Engineer · Lead Software Engineer · Technical Lead · Software Architect · Backend Architect · Principal Java Engineer · Staff Java Engineer · Technical Architect · Engineering Lead · Backend Engineering Lead · Distributed Systems Architect
+Your current role includes AWS clusters, Terraform, SQS and distributed Redis caching.
 
-## Top 15 searches
+### Kafka / Event-Driven keywords
 
-1. Staff Software Engineer Java
-2. Senior Backend Engineer Java
-3. SDE III Java
-4. Senior Software Engineer Java Microservices
-5. Staff Backend Engineer
-6. Principal Software Engineer Java
-7. Java Distributed Systems Engineer
-8. Java Kafka Microservices
-9. Backend Engineer Java AWS
-10. Java Microservices Architect
-11. FinTech Java Backend Engineer
-12. Payment Systems Engineer Java
-13. Investment Banking Java Developer
-14. Trading Systems Java Engineer
-15. Staff Software Engineer Distributed Systems
+This is one of your strongest differentiators:
 
-## Boolean queries
+* Java Kafka
+* Kafka Developer
+* Kafka Engineer
+* Kafka Architect
+* Spring Kafka
+* Kafka Microservices
+* Kafka Event Driven Architecture
+* Kafka Streaming
+* Kafka DLQ
+* Kafka Dead Letter Queue
+* Kafka Replay
+* Kafka Consumer
+* Kafka Producer
+* Kafka Partitioning
+* Kafka Consumer Groups
+* Event Driven Microservices
+* Distributed Messaging
+* Asynchronous Microservices
+
+Your resume shows production Kafka architecture, transaction pipelines and a DLQ replay solution.
+
+### FinTech / Banking keywords
+
+Given your JPMorgan, PayPal, Citi and UBS background, don't search only generic Java jobs.
+
+Try:
+
+* FinTech Java
+* Banking Java Developer
+* Investment Banking Java
+* Payment Systems Engineer
+* Payments Backend Engineer
+* Payment Processing
+* Financial Systems Engineer
+* Trading Platform Engineer
+* Trading Systems Java
+* Capital Markets Technology
+* Banking Microservices
+* Financial Services Technology
+* Transaction Processing
+* Payment Gateway
+* Settlement Systems
+* Reconciliation Systems
+* Cash Management Systems
+* Financial Transaction Processing
+* Regulatory Technology
+* Risk Processing Systems
+
+Your experience covers investment banking, trading, payments and high-volume financial processing.
+
+### Leadership / Staff-level keywords
+
+For moving beyond standard Senior Developer searches:
+
+* Staff Software Engineer
+* Staff Backend Engineer
+* Principal Software Engineer
+* Lead Software Engineer
+* Technical Lead
+* Software Architect
+* Backend Architect
+* Principal Java Engineer
+* Staff Java Engineer
+* Technical Architect
+* Application Architect
+* Solution Architect
+* Engineering Lead
+* Backend Engineering Lead
+* Distributed Systems Architect
+
+Your current resume shows SDE III ownership and leadership of a four-engineer team, including architecture and design reviews.
+
+---
+
+## My recommended top 15 searches for you
+
+If I were optimizing your job search, I'd start with these:
+
+1. **Staff Software Engineer Java**
+2. **Senior Backend Engineer Java**
+3. **SDE III Java**
+4. **Senior Software Engineer Java Microservices**
+5. **Staff Backend Engineer**
+6. **Principal Software Engineer Java**
+7. **Java Distributed Systems Engineer**
+8. **Java Kafka Microservices**
+9. **Backend Engineer Java AWS**
+10. **Java Microservices Architect**
+11. **FinTech Java Backend Engineer**
+12. **Payment Systems Engineer Java**
+13. **Investment Banking Java Developer**
+14. **Trading Systems Java Engineer**
+15. **Staff Software Engineer Distributed Systems**
+
+### Boolean searches
+
+For LinkedIn/Naukri/Google Jobs, these can be even better:
 
 ```text
 ("Staff Software Engineer" OR "Principal Software Engineer" OR "Staff Engineer")
@@ -84,3 +197,19 @@ AND (Microservices OR Kafka)
 (Java AND "Investment Banking")
 AND (Kafka OR Microservices OR "Distributed Systems")
 ```
+
+### Best positioning for your profile
+
+I would **not** position you primarily as just:
+
+> "Java Developer"
+
+That's too broad for 12+ years.
+
+Your stronger search identity is:
+
+> **Staff/Senior Backend Engineer | Java | Spring Boot | Kafka | Distributed Systems | Microservices | AWS | FinTech/Payments**
+
+This aligns much better with the actual experience shown in your resume, including **60% API improvement, 70% throughput improvement, $1M+ annual savings and 99.9% availability**.
+
+If your goal is **maximum interview volume**, I'd use **Senior Backend Engineer + Staff Software Engineer + Java Distributed Systems + FinTech/Payments** as the four main search families.
