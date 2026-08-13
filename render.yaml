@@ -1,12 +1,15 @@
+# Free-only deploy. Do NOT change plan to starter/standard/pro.
+# No paid databases, disks, or cron jobs.
 services:
   - type: web
     name: job-search
     runtime: python
     plan: free
-    region: singapore
+    region: oregon
     buildCommand: pip install -r requirements.txt
     startCommand: python3 scripts/live_job_server.py --host 0.0.0.0 --no-open
     healthCheckPath: /api/health
+    autoDeploy: true
     envVars:
       - key: JOB_SEARCH_CLOUD
         value: "1"

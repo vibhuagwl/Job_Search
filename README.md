@@ -2,32 +2,31 @@
 
 AI-assisted **live** job search for **Staff/Senior Backend Engineer | Java | Spring Boot | Kafka | Distributed Systems | AWS | FinTech/Payments**.
 
-## Deploy (search anytime)
+## Deploy — FREE only ($0)
 
-### One-click on Render (free)
+This project is set up for **Render Free** (`plan: free` in `render.yaml`).
 
-1. Push this repo to GitHub (already: `vibhuagwl/Job_Search`)
-2. Open: https://render.com/deploy?repo=https://github.com/vibhuagwl/Job_Search
-3. Click **Apply** → wait for deploy
-4. Open your `https://job-search-XXXX.onrender.com` URL anytime
+1. Open: https://dashboard.render.com/blueprint/new?repo=https%3A%2F%2Fgithub.com%2Fvibhuagwl%2FJob_Search  
+2. Sign in with GitHub  
+3. Keep instance type **Free** (do not choose Starter/Standard/Pro)  
+4. Click **Apply**  
+5. Use the real URL Render shows (not `xxxx`)
 
-Free tier sleeps after ~15 min idle; first search after sleep can take ~30–60s to wake.
+**Stay free — do not:**
+- Upgrade the web service plan  
+- Add a paid Postgres/Redis  
+- Add a paid disk or cron  
 
-### Docker (any host)
+Free tier sleeps after idle; first open after sleep can take 30–60s. Still $0.
 
-```bash
-docker build -t job-search .
-docker run -p 8765:8765 -e JOB_SEARCH_CLOUD=1 job-search
-```
-
-## Run locally
+### $0 local option (no cloud)
 
 ```bash
 pip3 install -r requirements.txt
 python3 scripts/live_job_server.py
 ```
 
-Open **http://127.0.0.1:8765/** → **Search live**.
+Open http://127.0.0.1:8765/
 
 ## Project layout
 
@@ -37,7 +36,7 @@ Open **http://127.0.0.1:8765/** → **Search live**.
 | `scripts/live_search.py` | Multi-board live fetcher |
 | `scripts/search_jobs.py` | Board URL builder |
 | `ui/` | Frontend |
-| `render.yaml` | Render Blueprint deploy |
-| `Dockerfile` | Container deploy |
+| `render.yaml` | **Free** Render Blueprint |
+| `Dockerfile` | Optional container run |
 | `.cursor/agents/job-search.md` | Cursor subagent |
 | `.cursor/skills/job-search/` | Profile, keywords, platforms |
